@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "Event": {
+      "title": "Event",
+      "description": "An event available for ticket purchase",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Name of the event" },
+        "description": { "type": "string", "description": "Detailed description" },
+        "date": { "type": "string", "format": "date-time", "description": "Event date and time" },
+        "location": { "type": "string", "description": "Venue name and address" },
+        "imageUrl": { "type": "string", "description": "Cover image URL" },
+        "category": { "type": "string", "enum": ["Concerts", "Theatre", "Sports", "Family", "Other"] },
+        "ticketTypes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "price": { "type": "number" },
+              "capacity": { "type": "integer" },
+              "sold": { "type": "integer" }
+            }
+          }
+        }
+      },
+      "required": ["title", "date", "location", "category"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A ticket purchase order",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the buyer" },
+        "eventId": { "type": "string", "description": "ID of the event" },
+        "eventTitle": { "type": "string" },
+        "tickets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": { "type": "string" },
+              "quantity": { "type": "integer" },
+              "price": { "type": "number" }
+            }
+          }
+        },
+        "totalAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "eventId", "tickets", "totalAmount", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/events/{eventId}": {
+      "schema": "Event",
+      "description": "Collection of events"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Collection of ticket orders"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    }
+  }
+}
